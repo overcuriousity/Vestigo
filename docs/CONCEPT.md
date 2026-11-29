@@ -1,8 +1,8 @@
 # Vestigo — Application Concept
 
 The concept below is implemented. The open backlog lives in
-[`docs/ROADMAP.md`](./ROADMAP.md); the chronological change log is
-[`docs/PROGRESS.md`](./PROGRESS.md); stack decisions are recorded in
+[`docs/ROADMAP.md`](./ROADMAP.md); the change log is
+[`CHANGELOG.md`](../CHANGELOG.md); stack decisions are recorded in
 [`docs/TECH_STACK.md`](./TECH_STACK.md).
 
 ## 1. Vision (one-liner)

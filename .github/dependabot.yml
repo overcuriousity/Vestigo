@@ -4,6 +4,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      uv:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"
     open-pull-requests-limit: 10
     labels: ["dependencies", "python"]
     ignore:
@@ -21,6 +26,11 @@ updates:
     directory: "/frontend"
     schedule:
       interval: "weekly"
+    groups:
+      npm:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"
     open-pull-requests-limit: 10
     labels: ["dependencies", "frontend"]
 
@@ -28,10 +38,20 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"
     labels: ["dependencies", "ci"]
 
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      docker:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"
     labels: ["dependencies", "docker"]

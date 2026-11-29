@@ -7,7 +7,7 @@ filler (``"x" * 4000``), where ``chars/4`` is roughly right. Real tool results
 are not filler: escaped JSON quotes, base64 ``state=`` parameters, dotted-quad
 IPs and UUID event ids all tokenize near one token per two characters.
 
-Measured on the 2026-07-23 overflow (`docs/PROGRESS.md`): a 178896-char request
+Measured on the 2026-07-23 overflow: a 178896-char request
 was counted by the provider as 75967 tokens — **2.35 chars/token**, not 4.
 
 The values here are synthesized rather than copied from the real capture on
