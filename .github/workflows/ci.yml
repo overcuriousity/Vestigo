@@ -77,13 +77,13 @@ jobs:
         ports:
           - 6333:6333
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Wait for qdrant
         run: timeout 30 sh -c 'until curl -sf http://localhost:6333/healthz; do sleep 1; done'
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v3
+        uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
         with:
           enable-cache: true
 
@@ -93,7 +93,7 @@ jobs:
         # without it here, so a runner image that stopped shipping Node
         # cannot turn that file into a green no-op. Same major as the
         # frontend job and the Dockerfile's frontend-build stage.
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
 
@@ -167,7 +167,7 @@ jobs:
         ports:
           - 6333:6333
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Wait for qdrant
         run: timeout 30 sh -c 'until curl -sf http://localhost:6333/healthz; do sleep 1; done'
@@ -209,10 +209,10 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           # Same major as the Dockerfile's frontend-build stage — CI must test
           # the frontend on the runtime that builds the shipped image.
@@ -242,3 +242,27 @@ jobs:
       - name: Build
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
         run: npm run build
+
+  audit:
+    name: Dependency audit and licences
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
+      - run: uv python install
+      - run: uv export --locked --no-dev --no-emit-project --no-hashes --format requirements-txt > requirements.txt
+      # PYSEC-2026-2447: diskcache (via pySigma) unpickles its cache directory.
+      # pySigma opens it only in sigma.data.mitre_attack, which Vestigo never
+      # imports. No fixed release exists. Remove when diskcache ships one.
+      - run: uvx pip-audit -r requirements.txt --ignore-vuln PYSEC-2026-2447
+      # pySigma (LGPL-2.1) is a planned deviation from SEC-17 in AGENTS.md.
+      - run: uv sync --locked --no-dev && uvx pip-licenses --python .venv/bin/python --ignore-packages vestigo pySigma --partial-match --fail-on "GPL;General Public License"
+
+  oc-check:
+    name: oc-check
+    runs-on: ubuntu-latest
+    continue-on-error: true # planned rows in AGENTS.md
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: cargo install --locked --git https://github.com/overcuriousity/overcuriousity-dev-manifest --tag v2026.11.3 oc-check
+      - run: oc-check frontend/src frontend/index.html

@@ -378,7 +378,7 @@ class ClickHouseStore:
         exclude genuine NULLs from aggregates. Refusing to run beats silently
         wrong forensic results. Fresh installs create the new shape directly
         and never trip this; existing deployments run the one-time migration
-        documented in docs/PROGRESS.md (rebuild + EXCHANGE TABLES).
+        documented in docs/DEPLOYMENT.md (rebuild + EXCHANGE TABLES).
         """
         result = self.client.query(
             "SELECT type FROM system.columns "
@@ -389,7 +389,7 @@ class ClickHouseStore:
         if rows and str(rows[0][0]).startswith("Nullable("):
             raise RuntimeError(
                 "events table has the legacy Nullable(DateTime64(3)) timestamp schema; "
-                "run the one-time timestamp-sentinel migration (docs/PROGRESS.md) "
+                "run the one-time timestamp-sentinel migration (docs/DEPLOYMENT.md) "
                 "with the app stopped before starting this version."
             )
 

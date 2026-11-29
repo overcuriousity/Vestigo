@@ -158,6 +158,7 @@ cp .env.example "$BUNDLE/.env.example"
 # Not optional: docs/DEPLOYMENT.md tells the operator this file is in the bundle,
 # and TLS is the last step of a first install.
 cp docs/nginx-tls.conf "$BUNDLE/nginx-tls.conf"
+cp AIRGAP.md "$BUNDLE/AIRGAP.md"
 chmod +x "$BUNDLE/install.sh"
 
 # Exactly what the archive holds, so install.sh can verify the load rather than
@@ -207,6 +208,6 @@ is how the far side knows the copy survived the drive), then:
   ./install.sh             # installs, or upgrades an existing install
 
 An upgrade needs no other step: install.sh finds the existing install directory,
-keeps its .env, and reuses the same named volumes. docs/DEPLOYMENT.md §"Route A"
+keeps its .env, and reuses the same named volumes. AIRGAP.md §"Route A"
 has the full runbook, including backup and rollback.
 EOF

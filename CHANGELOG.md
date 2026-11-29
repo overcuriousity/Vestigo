@@ -3,9 +3,19 @@
 All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+and versions are CalVer `YYYY.M.N` from 2026.11.0 on (SemVer before).
 
 ## [Unreleased]
+
+## [2026.11.0] — 2026-11-29
+
+### Changed
+- Versions are CalVer `YYYY.M.N`. `2026.11.0` follows `1.20.2`; container tags and the airgap bundle use the new numbers.
+- Follows manifest v2026.11.3: `AGENTS.md` (was `CLAUDE.md`) lists deviations by rule ID; the airgapped install moves to `AIRGAP.md`; `THIRD-PARTY-LICENSES` added; CI actions pinned to commit SHAs; CI runs pip-audit, a licence check and oc-check; Dependabot updates are grouped.
+- The timestamp-sentinel migration is documented in `docs/DEPLOYMENT.md`; the start-up error points there.
+
+### Removed
+- `docs/PROGRESS.md` (session log) and `.claude/`; git history keeps them.
 
 ## [1.20.2] — 2026-11-07
 
