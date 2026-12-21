@@ -71,7 +71,7 @@ dev = [
     "pytest-cov>=6.0.0",
     "ruff>=0.17.7",
     "httpx>=0.28.0",
-    "evtx>=0.12",
+    "evtx>=0.18.0",
 ]
 
 [build-system]
