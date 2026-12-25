@@ -1,6 +1,6 @@
 # Vestigo Roadmap — open backlog
 
-The only open backlog. Shipped work lives in `PROGRESS.md`, `CHANGELOG.md` and the feature
+The only open backlog. Shipped work lives in `CHANGELOG.md` and the feature
 docs (`ANOMALY_DETECTION.md`, `AGENT.md`, `STORIES.md`). Reported defects live as GitHub
 issues; root-cause detail stays in the issue thread.
 

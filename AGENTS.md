@@ -1,6 +1,37 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Vestigo is a local-first, forensic-grade log investigation platform for security teams.
+
+## Rules
+
+This app follows the overcuriousity dev manifest **v2026.11.3**:
+https://github.com/overcuriousity/overcuriousity-dev-manifest/tree/v2026.11.3/manifest
+
+- Language: python (backend) and TypeScript/React (frontend, an existing SPA under `53-js.md`). Kind: web. Profile: workbench.
+- Read the manifest files in number order before changing UI, security or ops.
+- Before declaring work done, run `manifest/99-review-checklist.md` and `oc-check frontend/src frontend/index.html`.
+- Vestigo's look is where the manifest's look came from; keep the two in step.
+
+## Deviations
+
+| Rule | Deviation | Why | Status |
+|---|---|---|---|
+| STK-02 | React frontend (`frontend/`). | Existing SPA, kept under JS-02; owner decision against rewrites. | accepted |
+| STK table | Python/FastAPI backend, PostgreSQL metadata, ClickHouse events, Qdrant vectors. | Existing app; STK-03/STK-04 allow the stores at this scale. | accepted |
+| PY-09 | Configuration from environment variables (`.env.example`), no TOML file. | Existing deployments. | accepted |
+| SEC-17 | pySigma is LGPL-2.1. | The Sigma runner depends on it; owner to decide. | planned |
+| SEC-01, SEC-02 | No CSP, COOP or Referrer-Policy from the app; the proxy config adds some headers. | Not built yet. | planned |
+| SEC-04 | Inline theme script in `frontend/index.html`. | Not moved yet. | planned |
+| SEC-09, SEC-10 | No origin or Host check. | Not built yet. | planned |
+| INT-03 | `confirm()` in `AdminTeamsPage.tsx` and `MarkdownBlock.tsx`; `window.prompt()` in `ParserDownloadsPanel.tsx`. | Not replaced yet. | planned |
+| INT-01 | Undo only in one component; no Trash. | Not built yet. | planned |
+| VIS-01 | `fg-muted` is `#7a7a72`, below the manifest's `#6c6c65`. | Drift. | planned |
+| VIS-16, VIS-17 | Text below 12 px (`text-[10px]` and similar); root font size in px. | Drift. | planned |
+| VIS-02 | No contrast unit test. | Not written yet. | planned |
+| VIS-06 | Three hex literals in TSX. | Drift. | planned |
+| VIS-13 | Inter instead of Atkinson Hyperlegible Next. | Owner decision: Vestigo keeps its look. | accepted |
+| COD-02 | Long narrating comments and docstrings in places (`api/main.py`). | Not trimmed yet. | planned |
+
 
 ## What this is
 
@@ -42,10 +73,8 @@ trail (`api/routers/auth.py`, `admin.py`, `deps.py`).
 - `ROADMAP.md` — **the only open backlog.** Condensed, checkbox-per-item, current phase only.
   Keep it up to date as items land; delete items once fixed rather than marking them done and
   leaving them.
-- `PROGRESS.md` — append-only chronological session log ("what changed and why"), newest entry
-  on top. Not a plan — don't add TODOs here, that's `ROADMAP.md`'s job. Keeps recent sessions
-  only; trim older ones out rather than letting it grow unbounded (git history keeps them, and
-  `CHANGELOG.md` summarizes every release).
+- `CHANGELOG.md` (repo root) — what changed per release. There is no session log in the repo
+  (manifest COD-11); git history keeps the detail.
 - `sizing/` — the published sizing calculator (`index.html` plus generated constants).
 
 **`docs/` is reference documentation, not a working area.** There is no `archive/`, no

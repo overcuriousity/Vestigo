@@ -58,3 +58,6 @@ vestigo-airgap-*.tar.gz.sha256
 # brainstorming visual companion working area, and local worktrees
 .superpowers/
 .claude/worktrees/
+/.claude/
+/.superpowers/
+/docs/superpowers/

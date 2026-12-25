@@ -2,12 +2,7 @@
 
 ## Supported versions
 
-| Version | Supported |
-| ------- | --------- |
-| 1.0.x   | ✅        |
-| < 1.0   | ❌ (pre-release; upgrade to 1.0) |
-
-Security fixes land on `main` and are released as 1.0.x patch versions.
+Supported: the latest release. Security fixes land on `main` and ship in the next CalVer release.
 
 ## Reporting a vulnerability
 
